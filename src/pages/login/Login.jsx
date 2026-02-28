@@ -1,6 +1,16 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import img from '../../assets/ChatGPT Image Feb 4, 2026, 05_14_45 PM.png'
+import { Link } from 'react-router-dom'
+import axios from 'axios';
 export default function Login() {
+    async function getData() {
+        let x = await loginUser()
+        console.log(x);
+    }
+    useEffect(() => {
+        getData()
+getEnrolledUsers()
+    }, [])
     return (
         <div dir='rtl' className='flex justify-around items-center'>
 
@@ -29,6 +39,8 @@ export default function Login() {
                         <input type="password" id="website-pass" class="rounded-s-0 block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-gray-700 text-heading text-sm rounded-base focus:ring-brand focus:border-brand placeholder:text-body" />
                     </div>
                 </div>
+                <button type="submit" class="w-full text-white bg-primary-600 hover:bg-primary-700 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800 border-green-800 bg-green-800 border my-4 cursor-pointer">تسجيل الدخول</button>
+                <Link to="/reigster">  <button type="submit" class="w-full text-green-800 bg-primary-600 hover:bg-primary-700 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800 border-green-800 border my-3 cursor-pointer">إنشاء حساب جديد</button></Link>
             </form>
 
             <img src={img} className='w-1/4' alt="" />
@@ -36,3 +48,34 @@ export default function Login() {
 
     )
 }
+const MOODLE_URL = "https://mcourses.moodiy.club/";
+export const loginUser = async (username, password) => {
+    const response = await axios.post(
+        `${MOODLE_URL}/login/token.php`,
+        null,
+        {
+            params: {
+                username: "ayau",
+                password: "Ayaali&12345",
+                service: "moodle_mobile_app"
+            }
+        }
+    );
+
+    return response.data;
+};
+export const getEnrolledUsers = async (token, courseid) => {
+  const response = await axios.get(
+    `${MOODLE_URL}/webservice/rest/server.php`,
+    {
+      params: {
+        wstoken: "12505dbcf35d97122b241b72a3e8f2e1",
+        wsfunction: "core_enrol_get_enrolled_users",
+        moodlewsrestformat: "json",
+        courseid: 4
+      }
+    }
+  );
+console.log(response.data)
+//   return response.data;
+};

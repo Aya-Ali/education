@@ -1,7 +1,7 @@
 import React from 'react'
 import svg1 from '../../assets/fun-learning.f894e28e9191.svg'
 import svg2 from '../../assets/k12-education.b2daece79e0f.svg'
-import svg3 from '../../assets/personalized-xp.b5451cbcbd28.svg'
+// import svg3 from '../../assets/personalized-xp.b5451cbcbd28.svg'
 import img from "../../assets/educator.png"
 export default function Objectives() {
   return (
@@ -38,7 +38,7 @@ export default function Objectives() {
             <div class="card">
               <div class="info ">
                 <div className='flex items-center'>
-                  <img src={svg3} className='w-1/6' alt="" />
+                  {/* <img src={svg3} className='w-1/6' alt="" /> */}
                   <p className='mx-1.5'>تتمكن من فهم وإتقان مهارة إنتاج المشروع الرقمي والتفكير التحليلي.  </p>
                 </div>
               </div>

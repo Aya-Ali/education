@@ -12,6 +12,8 @@ import Educational from './pages/Educational/Educational.jsx'
 import Board from './pages/Board/Board.jsx'
 import Project from './pages/Project/Project.jsx'
 import VideoWithCheckpoints from './Component/Video/Video.jsx'
+import Register from './pages/Register/Register.jsx'
+import Auth from './Component/auth/auth.jsx'
 export default function App() {
 
 useEffect(()=>{
@@ -22,6 +24,7 @@ useEffect(()=>{
       path: "", element: <Layout />, children: [
         { path: "", element: <Home /> },
         { path: "login", element: <Login /> },
+        { path: "reigster", element: <Register /> },
         { path: "Supervision", element: <Supervision /> },
         { path: "Introduction", element: <Introduction /> },
         { path: "Instructions", element: <Instructions /> },
@@ -35,6 +38,7 @@ useEffect(()=>{
   return (
     <div className='container max-w-5/6 mr-auto shadow-2xl pb-3'>
       <RouterProvider router={Routes} />
+      {/* <Auth/> */}
       {/* <VideoWithCheckpoints/> */}
     </div>
   )
