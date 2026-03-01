@@ -9,7 +9,7 @@ export default function Login() {
     }
     useEffect(() => {
         getData()
-getEnrolledUsers()
+getAttempts()
     }, [])
     return (
         <div dir='rtl' className='flex justify-around items-center'>
@@ -64,18 +64,21 @@ export const loginUser = async (username, password) => {
 
     return response.data;
 };
-export const getEnrolledUsers = async (token, courseid) => {
+const TOKEN = "411365ce9eba4d2e0aac1e5c5693f03d";
+const H5P_ID = 7;
+
+export const getAttempts = async () => {
   const response = await axios.get(
     `${MOODLE_URL}/webservice/rest/server.php`,
     {
       params: {
-        wstoken: "12505dbcf35d97122b241b72a3e8f2e1",
-        wsfunction: "core_enrol_get_enrolled_users",
+        wstoken: TOKEN,
+        wsfunction: "mod_h5pactivity_get_results",
         moodlewsrestformat: "json",
-        courseid: 4
+        h5pactivityid: H5P_ID
       }
     }
   );
-console.log(response.data)
-//   return response.data;
+
+  return response.data;
 };
